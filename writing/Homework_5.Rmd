@@ -21,28 +21,23 @@ Choice 1: Pick one city in the data. Create a map showing the locations of the h
 
 ```{r filter data}
 den_homicides <- homicide_data %>% filter(city == "Denver")
-places_co <- tigris::places(state = "CO", cb= TRUE, class = "sf")
-co_county <- counties(state = "CO", cb= TRUE, class = "sf") 
-#%>% filter(NAME == "Denver")
-places_denv <- places_co %>% filter(NAME == "Denver")
-roads <- roads("CO", "Denver")
+co_county <- counties(state = "CO", cb= TRUE, class = "sf")
+denv_roads <- roads("CO", "Denver")
 urban_areas_denv <- urban_areas(cb = FALSE) %>% filter(NAME20 == "Denver--Aurora, CO")
-#tracts <- tracts(state = "IL", county = "Cook", )
 denv_subdiv <- county_subdivisions(state = "CO", county = "Denver", cb = TRUE)
-denv_blocks <- blocks("CO", "Denver")
-
-
 ```
- unique(denv_roads$RTTYP)
+
+unique(denv_roads$RTTYP)
 [1] "M" "O" "I" NA  "U" "C" "S"
 m- municipal 
-o-
+o- other
 i- interstate
 u- US Hwy
 c- County Rd
 s- State hwy
-
 ```{r}
+unique(denv_roads$RTTYP)
+
 denv_roads_simple <- denv_roads |>
   filter(RTTYP %in% c("I", "U", "S", "C")) %>% 
    mutate(RTTYP = recode(RTTYP,
@@ -66,7 +61,6 @@ counties_crop <- st_intersection(
 den_homicides_sf <- den_homicides |>
   st_as_sf(coords = c("lon", "lat"), crs = 4326)
 
-
 den_homicides_sf %>% 
   group_by(victim_race) %>% 
   summarise(n = n()) %>%
@@ -83,17 +77,9 @@ ggplot() +
   geom_sf(data = counties_crop, color = "darkgrey") +
   geom_sf(data = denv_subdiv, color = "orange") +
   geom_sf(data = denv_roads_simple, color = "darkred", size = 0.01) +
-  #geom_sf_text(data = denv_roads_simple, aes(label = FULLNAME), size = 3) +
   geom_sf(data = den_homicides_sf, color = "grey8", size = 2) +
   geom_sf(data = den_hom_race, aes(color = victim_race),size = 4) +
   facet_wrap(~disposition, ncol = 2) +
   geom_sf_text(data = counties_crop,aes(label = NAME), size = 3) 
- # geom_sf(data = denv_blocks, color = "grey")
-#  geom_sf(data = places_co, aes(color = "grey")) +
-   #same as county outline
- # geom_sf(data = urban_areas_denv, color = "purple", fill = NA) #+
- # coord_sf(xlim = c(bbox["xmin"], bbox["xmax"]),
-        #  ylim = c(bbox["ymin"], bbox["ymax"]),
-        #   expand = FALSE)
 ```
 
