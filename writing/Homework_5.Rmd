@@ -2,7 +2,10 @@
 title: "Homework_5"
 author: "Claire Anderson"
 date: "`r Sys.Date()`"
-output: html_notebook
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
 ---
 
 ```{r setup, include=TRUE}
@@ -19,7 +22,7 @@ homicide_data <- read_csv("../data/data-homicides-master/homicide-data.csv")
 
 Choice 1: Pick one city in the data. Create a map showing the locations of the homicides in that city, using the sf framework discussed in class. Use tigris to download boundaries for some sub-city geography (e.g., tracts, block groups, county subdivisions) to show as a layer underneath the points showing homicides. Use different facets for solved versus unsolved homicides and different colors to show the three race groups with the highest number of homicides for that city (you may find the fct_lump function from forcats useful for this).
 
-```{r filter data, include=TRUE}
+```{r filter data, include=TRUE, message=FALSE}
 den_homicides <- homicide_data %>% filter(city == "Denver")
 co_county <- counties(state = "CO", cb= TRUE, class = "sf")
 denv_roads <- roads("CO", "Denver")
@@ -34,7 +37,7 @@ i- interstate
 u- US Hwy
 c- County Rd
 s- State hwy
-```{r filtering, include=TRUE}
+```{r filtering, include=TRUE, warning=FALSE}
 unique(denv_roads$RTTYP)
 
 denv_roads_simple <- denv_roads |>
@@ -71,9 +74,6 @@ den_hom_race <- den_homicides_sf %>%
 ```
 
 
-```{r}
-colors()[grep("^grey", colors())]
-```
 
 ```{r, warning=FALSE, include=TRUE, fig.width=15, fig.height=13}
 ggplot() +
