@@ -61,7 +61,7 @@ den_hom_race <- den_homicides_sf %>%
 ```
 
 
-```{r, warning=FALSE, include=TRUE, fig.width=8, fig.height=11}
+```{r, warning=FALSE, include=TRUE, fig.width=8, fig.height=12}
 plot1 <- ggplot() +
   geom_sf(data = counties_crop, fill = "grey90", color = "grey40") +
   geom_sf(data = denv_subdiv, fill = "grey99") +
